@@ -86,7 +86,7 @@ spec:
             - readiness
           initialDelaySeconds: 15
           periodSeconds: 30
-          timeoutSeconds: 20
+          timeoutSeconds: {{ readiness_probe_timeout_seconds | default(20) }}
           successThreshold: 1
           failureThreshold: 3
         livenessProbe:
@@ -96,7 +96,7 @@ spec:
             - liveness
           initialDelaySeconds: 15
           periodSeconds: 30
-          timeoutSeconds: 20
+          timeoutSeconds: {{ liveness_probe_timeout_seconds | default(20) }}
           successThreshold: 1
           failureThreshold: 3
         startupProbe:
@@ -106,7 +106,7 @@ spec:
             - startup
           initialDelaySeconds: 30
           periodSeconds: 15
-          timeoutSeconds: 15
+          timeoutSeconds: {{ startup_probe_timeout_seconds | default(15) }}
           successThreshold: 1
           failureThreshold: 10
       volumes:

@@ -41,6 +41,14 @@ The image workflows limit Ansible operations to `game-k3s`, which contains
 the runner cluster managers and Docker build hosts. Other clusters in the
 shared inventory are not deployment targets for these workflows.
 
+Deployments can override healthcheck timeouts through the Ansible variables
+`startup_probe_timeout_seconds` (default: 15),
+`readiness_probe_timeout_seconds` (default: 20), and
+`liveness_probe_timeout_seconds` (default: 20). Pass positive integer values
+in seconds through the deployment workflow's `vars` input or Ansible extra
+variables. The UBI UAT deployment sets all three to 60 seconds; deployments
+that omit these variables retain the defaults.
+
 The Ansible image installs Ansible and the Kubernetes Python client in a
 Python 3.12 virtual environment. Image builds verify the Ansible CLI,
 Kubernetes collection, and SSH tools as the agent user, whose SSH directory
